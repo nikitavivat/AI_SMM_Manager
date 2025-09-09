@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Панель управления - AI SMM{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h2>Панель управления базой данных</h2>
+    <p>Выберите таблицу для просмотра и редактирования:</p>
+    
+    <div class="dashboard-grid">
+        {% for table in tables %}
+        <div class="dashboard-card">
+            <h3>{{ table.display_name }}</h3>
+            <p>Управление данными таблицы {{ table.name }}</p>
+            <a href="{{ url_for('table_view', table_name=table.name) }}" class="btn">
+                Открыть таблицу
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div style="margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 4px;">
+        <h3>Доступные таблицы:</h3>
+        <ul style="margin-top: 1rem;">
+            <li><strong>users</strong> - Пользователи системы</li>
+            <li><strong>knowledge_bases</strong> - Базы знаний пользователей</li>
+            <li><strong>telegram_channels</strong> - Подключенные Telegram каналы</li>
+            <li><strong>scheduled_posts</strong> - Запланированные посты</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

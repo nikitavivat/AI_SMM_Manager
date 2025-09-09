@@ -1,0 +1,78 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Редактирование записи - {{ schema.name }}{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h2>Редактирование записи #{{ record_id }} в таблице "{{ schema.name }}"</h2>
+    
+    <form method="POST">
+        {% for field_name, field_schema in schema.fields.items() %}
+            {% if field_schema.editable %}
+            <div class="form-group">
+                <label for="field_{{ field_name }}">
+                    {{ field_name }}
+                    {% if field_schema.required %}
+                        <span class="field-required">*</span>
+                    {% endif %}
+                    <span class="field-type">({{ field_schema.type }})</span>
+                </label>
+                
+                {% if field_schema.type == 'boolean' %}
+                    <input type="checkbox" id="field_{{ field_name }}" name="field_{{ field_name }}" value="true"
+                           {% if record[field_name] %}checked{% endif %}>
+                {% elif field_schema.type == 'text' %}
+                    <textarea id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                              {% if field_schema.required %}required{% endif %}>{{ record[field_name] or '' }}</textarea>
+                {% elif field_schema.type == 'timestamp' %}
+                    {% if record[field_name] %}
+                        <input type="datetime-local" id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                               value="{{ record[field_name].strftime('%Y-%m-%dT%H:%M') }}"
+                               {% if field_schema.required %}required{% endif %}>
+                    {% else %}
+                        <input type="datetime-local" id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                               {% if field_schema.required %}required{% endif %}>
+                    {% endif %}
+                {% elif field_schema.type == 'array' %}
+                    <input type="text" id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                           value="{{ record[field_name] | join(', ') if record[field_name] else '' }}"
+                           placeholder="Введите значения через запятую"
+                           {% if field_schema.required %}required{% endif %}>
+                {% elif 'foreign_key' in field_schema %}
+                    <select id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                            {% if field_schema.required %}required{% endif %}>
+                        <option value="">Выберите...</option>
+                        {% for option in foreign_options[field_name] %}
+                        <option value="{{ option.id }}" 
+                                {% if record[field_name] == option.id %}selected{% endif %}>
+                            {{ option.username or option.id }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                {% elif 'choices' in field_schema %}
+                    <select id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                            {% if field_schema.required %}required{% endif %}>
+                        <option value="">Выберите...</option>
+                        {% for choice in field_schema.choices %}
+                        <option value="{{ choice }}" 
+                                {% if record[field_name] == choice %}selected{% endif %}>
+                            {{ choice }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                {% else %}
+                    <input type="text" id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                           value="{{ record[field_name] or '' }}"
+                           {% if field_schema.required %}required{% endif %}>
+                {% endif %}
+            </div>
+            {% endif %}
+        {% endfor %}
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-success">Сохранить изменения</button>
+            <a href="{{ url_for('table_view', table_name=table_name) }}" class="btn">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

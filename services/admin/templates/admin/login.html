@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Вход в админку - AI SMM{% endblock %}
+
+{% block content %}
+<div class="login-form">
+    <h2>Вход в админку</h2>
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-success" style="width: 100%;">Войти</button>
+    </form>
+</div>
+{% endblock %}

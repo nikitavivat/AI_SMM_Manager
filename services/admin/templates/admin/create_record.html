@@ -1,0 +1,63 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Создание записи - {{ schema.name }}{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h2>Создание записи в таблице "{{ schema.name }}"</h2>
+    
+    <form method="POST">
+        {% for field_name, field_schema in schema.fields.items() %}
+            {% if field_schema.editable %}
+            <div class="form-group">
+                <label for="field_{{ field_name }}">
+                    {{ field_name }}
+                    {% if field_schema.required %}
+                        <span class="field-required">*</span>
+                    {% endif %}
+                    <span class="field-type">({{ field_schema.type }})</span>
+                </label>
+                
+                {% if field_schema.type == 'boolean' %}
+                    <input type="checkbox" id="field_{{ field_name }}" name="field_{{ field_name }}" value="true">
+                {% elif field_schema.type == 'text' %}
+                    <textarea id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                              {% if field_schema.required %}required{% endif %}></textarea>
+                {% elif field_schema.type == 'timestamp' %}
+                    <input type="datetime-local" id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                           {% if field_schema.required %}required{% endif %}>
+                {% elif field_schema.type == 'array' %}
+                    <input type="text" id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                           placeholder="Введите значения через запятую"
+                           {% if field_schema.required %}required{% endif %}>
+                {% elif 'foreign_key' in field_schema %}
+                    <select id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                            {% if field_schema.required %}required{% endif %}>
+                        <option value="">Выберите...</option>
+                        {% for option in foreign_options[field_name] %}
+                        <option value="{{ option.id }}">{{ option.username or option.id }}</option>
+                        {% endfor %}
+                    </select>
+                {% elif 'choices' in field_schema %}
+                    <select id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                            {% if field_schema.required %}required{% endif %}>
+                        <option value="">Выберите...</option>
+                        {% for choice in field_schema.choices %}
+                        <option value="{{ choice }}">{{ choice }}</option>
+                        {% endfor %}
+                    </select>
+                {% else %}
+                    <input type="text" id="field_{{ field_name }}" name="field_{{ field_name }}" 
+                           {% if field_schema.required %}required{% endif %}>
+                {% endif %}
+            </div>
+            {% endif %}
+        {% endfor %}
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-success">Создать запись</button>
+            <a href="{{ url_for('table_view', table_name=table_name) }}" class="btn">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

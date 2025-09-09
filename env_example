@@ -1,0 +1,26 @@
+# Пример файла переменных окружения для SMM Менеджера
+# Скопируйте в .env и заполните своими значениями
+
+# База данных PostgreSQL
+DATABASE_URL=postgresql://user:password@localhost:5432/smm_db
+
+# Telegram Bot
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token
+TELEGRAM_WEBHOOK_URL=https://your-domain.com/webhook
+
+# OpenAI GPT
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=gpt-4
+
+# ЮKassa
+YOOKASSA_SHOP_ID=your_shop_id
+YOOKASSA_SECRET_KEY=your_secret_key
+
+# Социальные сети
+INSTAGRAM_ACCESS_TOKEN=your_instagram_token
+VK_ACCESS_TOKEN=your_vk_token
+
+# Настройки приложения
+DEBUG=True
+LOG_LEVEL=INFO
+SECRET_KEY=your_secret_key
