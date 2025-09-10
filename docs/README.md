@@ -316,24 +316,12 @@ pytest tests/unit/test_models.py::TestUser
 - [Руководство по тестированию](testing_guide.md)
 - [Руководство по мониторингу](monitoring_guide.md)
 
-### Контакты
-- **Email**: support@aismm.com
-- **Telegram**: @aismm_support
-- **Документация**: https://docs.aismm.com
 
 ### Вклад в проект
-1. Форк репозитория
-2. Создание feature branch
-3. Внесение изменений
-4. Создание Pull Request
+Полная реализация
 
 ## Лицензия
 
-MIT License - см. файл [LICENSE](LICENSE) для деталей.
-
-## Статус проекта
-
-🚧 **В разработке** - проект находится в активной разработке.
 
 ### Планы развития
 - [ ] Мобильное приложение
